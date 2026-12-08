@@ -1,0 +1,153 @@
+/* Rodapé (src/secoes/rodape.js): bloco preto, newsletter e três colunas, linha legal e o logo gigante de borda a
+   borda, cortado pela base da página. É <footer>: vai de borda a borda, fora da largura do conteúdo. */
+.rodape {
+  --fundo: var(--escuro);
+  --tinta: var(--escuro-texto);
+  --apoio: var(--escuro-apoio);
+  --fio: var(--escuro-fio);
+  position: relative;
+  overflow: hidden;
+  padding-top: calc(112 * var(--su));
+  background: var(--escuro);
+  color: var(--escuro-texto);
+}
+.rodape :focus-visible { outline-color: var(--escuro-texto); }
+.rod-miolo { width: var(--conteudo); margin-inline: auto; }
+.rod-topo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: calc(64 * var(--su));
+  padding-bottom: calc(72 * var(--su));
+  border-bottom: 1px solid var(--fio);
+}
+.rod-titulo {
+  font-family: var(--fonte-display);
+  font-size: var(--t-h2);
+  font-weight: 400;
+  line-height: 1.04;
+  text-transform: uppercase;
+}
+.rod-frase {
+  margin-top: calc(16 * var(--su));
+  font-size: var(--t-frase);
+  color: var(--apoio);
+  opacity: 0;
+  transition: opacity 0.6s var(--c-suave) 0.4s;
+}
+.rod-form {
+  display: flex;
+  max-width: calc(460 * var(--su));
+  height: 52px;
+  margin-top: calc(28 * var(--su));
+  padding: 4px;
+  border: 1px solid var(--fio);
+  border-radius: var(--raio-pilula);
+  background: var(--escuro-campo);
+  opacity: 0;
+  translate: 0 10px;
+  transition: border-color var(--t-hover), opacity 0.6s var(--c-suave) 0.5s, translate 0.8s var(--c-saida) 0.5s;
+}
+.rod-topo.is-visivel .rod-frase, .rod-topo.is-visivel .rod-form { opacity: 1; translate: 0 0; }
+.rod-form:focus-within { border-color: var(--botao-hover); }
+.rod-form.is-erro { border-color: #d30005; }
+.rod-campo {
+  flex: 1;
+  min-width: 0;
+  padding: 0 calc(16 * var(--su));
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 16px; /* 16 no celular: o iOS não dá zoom no campo */
+  color: var(--escuro-texto);
+  outline: none;
+}
+.rod-campo::placeholder { color: var(--apoio); }
+.rod-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 calc(20 * var(--su));
+  border-radius: var(--raio-pilula);
+  background: var(--branco);
+  font-size: var(--t-botao);
+  font-weight: 500;
+  color: var(--escuro);
+  white-space: nowrap;
+  transition: background-color var(--t-hover), scale var(--t-toque);
+}
+@media (hover: hover) { .rod-botao:hover { background: var(--fio-forte); } }
+.rod-botao:active { scale: var(--aperto-largo); }
+/* seta e ✓ na mesma casa: a seta anda um passo no hover; assinado, ela dá lugar ao ✓ */
+.rod-botao-icone { display: grid; place-items: center; }
+.rod-botao-icone svg { grid-area: 1 / 1; transition: translate var(--t-hover), opacity var(--t-hover), scale 0.3s var(--c-pino); }
+.rod-botao-icone svg:last-child { opacity: 0; scale: 0.6; }
+@media (hover: hover) { .rod-botao:hover .rod-botao-icone svg:first-child { translate: 3px 0; } }
+.rod-form.is-feito { border-color: var(--escuro-apoio); }
+.rod-form.is-feito .rod-botao-icone svg:first-child { opacity: 0; translate: 6px 0; }
+.rod-form.is-feito .rod-botao-icone svg:last-child { opacity: 1; scale: 1; }
+.rod-form.is-feito + .rod-aviso { color: var(--escuro-texto); }
+.rod-aviso { min-height: 1.4em; margin-top: 10px; font-size: var(--t-mini); color: var(--apoio); }
+.rod-form.is-erro + .rod-aviso { color: #ff6b6b; }
+
+.rod-colunas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(32 * var(--su)); }
+.rod-coluna {
+  opacity: 0;
+  translate: 0 12px;
+  transition: opacity 0.6s var(--c-suave) calc(0.3s + var(--i) * 90ms), translate 0.8s var(--c-saida) calc(0.3s + var(--i) * 90ms);
+}
+.rod-topo.is-visivel .rod-coluna { opacity: 1; translate: 0 0; }
+.rod-coluna-titulo { margin-bottom: calc(16 * var(--su)); font-size: var(--t-ui); font-weight: 500; }
+/* cada link com 40 de altura (alvo de toque); as linhas ficam no mesmo passo de antes */
+.rod-coluna a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 40px;
+  font-size: var(--t-ui);
+  line-height: 1.2;
+  color: var(--apoio);
+  transition: color var(--t-hover);
+}
+.rod-coluna li + li { margin-top: -8px; }
+@media (hover: hover) { .rod-coluna a:hover { color: var(--escuro-texto); } }
+
+.rod-legal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: calc(24 * var(--su)) 0;
+  font-size: var(--t-mini);
+  color: var(--apoio);
+}
+.rod-legal p:first-child { margin-right: auto; }
+.rod-topo-link { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; color: var(--escuro-texto); }
+.rod-topo-link svg { width: 12px; height: 12px; transition: translate var(--t-hover); }
+@media (hover: hover) { .rod-topo-link:hover svg { translate: 0 -3px; } }
+
+/* A estrela do logo, gigante: de borda a borda da tela (as duas pontas de lado saem pelas bordas), cortada pela base da
+   página logo abaixo do eixo das pontas; abre do centro para os lados */
+.rod-logo {
+  width: 100%;
+  height: clamp(96px, 15vw, 250px);
+  margin-top: calc(40 * var(--su));
+  overflow: hidden;
+  color: var(--escuro-texto);
+}
+.rod-logo svg {
+  display: block;
+  width: 100%;
+  height: 150%;
+  clip-path: inset(0 50% 0 50%);
+  transition: clip-path 1.6s var(--c-cortina) 0.1s;
+}
+.rod-logo.is-visivel svg { clip-path: inset(0 0 0 0); }
+
+@media (max-width: 899px) {
+  .rodape { padding-top: calc(72 * var(--su)); }
+  .rod-topo { grid-template-columns: minmax(0, 1fr); gap: calc(48 * var(--su)); padding-bottom: calc(48 * var(--su)); }
+  .rod-form { max-width: none; }
+  .rod-colunas { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: calc(32 * var(--su)); }
+  .rod-legal { flex-wrap: wrap; gap: 8px 16px; }
+  .rod-legal p:first-child { width: 100%; }
+}

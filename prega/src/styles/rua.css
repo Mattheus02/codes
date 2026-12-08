@@ -1,0 +1,156 @@
+/* Fora do provador (src/secoes/rua.js): foto 21:9 na largura do conteúdo (4:5 no celular), pílulas de vidro nas peças,
+   legenda e paginação no pé da foto. Entrada: a foto abre de uma tira horizontal e assenta de um zoom leve. */
+.rua { padding-bottom: var(--folga); }
+.rua-quadro { position: relative; }
+.rua-janela {
+  position: relative;
+  aspect-ratio: 3840 / 1648;
+  overflow: hidden;
+}
+/* o recorte de entrada fica nas fotos, não no quadro: o IntersectionObserver mede o quadro, e um clip-path nele
+   mesmo faria a foto contar como fora da tela */
+.rua-fotos {
+  background: #1b1b1c;
+  clip-path: inset(46% 0 46% 0);
+  transition: clip-path 1.15s var(--c-cortina);
+}
+.rua-quadro.is-visivel .rua-fotos { clip-path: inset(0); }
+.rua-fotos, .rua-foto { position: absolute; inset: 0; }
+.rua-foto { margin: 0; opacity: 0; transition: opacity 0.7s var(--c-suave); }
+.rua-foto.is-ativa { opacity: 1; z-index: 1; }
+.rua-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.04;
+  transition: scale 1.4s var(--c-saida);
+}
+.rua-foto.is-ativa img { scale: 1; }
+.rua-quadro:not(.is-visivel) .rua-foto img { scale: 1.06; } /* até 6 %: com o miolo de 1200, a foto ampliada não passa de 1280 */
+.rua-quadro.is-visivel .rua-foto img { transition-duration: 1.7s; }
+
+/* pé da foto: legenda à esquerda, número e setas à direita, sobre um degradê para ler no claro */
+.rua-pe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding: calc(48 * var(--su)) calc(20 * var(--su)) calc(16 * var(--su));
+  background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / 0.38));
+  color: var(--branco);
+  font-size: var(--t-mini);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s var(--c-suave) 0.8s;
+}
+.rua-quadro.is-visivel .rua-pe { opacity: 1; }
+.rua-legenda { line-height: 1.3; text-shadow: 0 1px 8px rgb(0 0 0 / 0.3); }
+.rua-paginas { display: flex; align-items: center; gap: 4px; pointer-events: auto; }
+.rua-n { margin-right: 6px; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; white-space: nowrap; }
+.rua-seta {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--branco);
+  transition: background-color var(--t-hover), scale var(--t-toque);
+}
+.rua-seta:active { scale: var(--aperto); }
+@media (hover: hover) { .rua-seta:hover { background: rgb(255 255 255 / 0.18); } }
+.rua-seta:focus-visible { outline-color: var(--branco); }
+
+/* pílulas: o centro do "+" fica no ponto da peça; a pílula abre para o lado pedido (data-lado) */
+.rua-pontos { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.ponto {
+  --circulo: 28px;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 16px 0 6px;
+  border-radius: var(--raio-pilula);
+  background: var(--vidro);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 8px 24px -6px rgb(0 0 0 / 0.28);
+  color: var(--tinta);
+  text-align: left;
+  pointer-events: auto;
+  transform: translate(calc(-6px - var(--circulo) / 2), -50%);
+  transition: opacity 0.45s var(--c-suave) calc(var(--i) * 140ms), translate 0.6s var(--c-saida) calc(var(--i) * 140ms), background-color var(--t-hover), scale var(--t-toque);
+}
+.ponto[data-lado='esquerda'] {
+  flex-direction: row-reverse;
+  padding: 0 6px 0 16px;
+  text-align: right;
+  transform: translate(calc(-100% + 6px + var(--circulo) / 2), -50%);
+}
+.ponto.is-antes { opacity: 0; translate: 0 10px; }
+.ponto.is-saindo { opacity: 0; translate: 0 -6px; transition-delay: 0s; pointer-events: none; }
+.ponto[hidden] { display: none; }
+.ponto-mais {
+  position: relative;
+  flex: none;
+  display: grid;
+  width: var(--circulo);
+  height: var(--circulo);
+  place-items: center;
+  border-radius: 50%;
+  background: var(--tinta);
+  color: var(--branco);
+}
+.ponto-mais svg { width: 12px; height: 12px; }
+.ponto-texto { display: flex; flex-direction: column; line-height: 1.2; white-space: nowrap; }
+.ponto-nome { font-size: 13px; font-weight: 500; }
+.ponto-preco { font-size: var(--t-mini); color: var(--apoio); }
+@media (hover: hover) { .ponto:hover { background: var(--branco); } }
+.ponto:active { scale: var(--aperto-largo); }
+.ponto:focus-visible { outline-color: var(--branco); outline-offset: 2px; }
+
+@media (max-width: 899px) {
+  .rua-janela { aspect-ratio: 4 / 5; }
+  /* legenda e setas embaixo da foto, em tinta */
+  .rua-pe {
+    position: static;
+    align-items: center;
+    padding: calc(12 * var(--su)) 0 0;
+    background: none;
+    color: var(--tinta);
+  }
+  .rua-legenda { text-shadow: none; color: var(--apoio); }
+  .rua-seta { color: var(--tinta); width: 40px; height: 40px; }
+  .rua-seta:focus-visible { outline-color: var(--tinta); }
+  /* celular: só o ponto, com um halo que pulsa; o primeiro toque abre nome e preço */
+  .ponto { gap: 0; padding: 0 6px; height: 40px; }
+  .ponto[data-lado='esquerda'] { padding: 0 6px; }
+  .ponto-texto {
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-width 0.35s var(--c-fila), opacity 0.25s var(--c-suave), margin 0.35s var(--c-fila);
+  }
+  .ponto.is-aberto { gap: 8px; padding: 0 14px 0 6px; }
+  .ponto.is-aberto[data-lado='esquerda'] { padding: 0 6px 0 14px; }
+  .ponto.is-aberto .ponto-texto { max-width: 230px; opacity: 1; }
+  .ponto-mais::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1.5px solid rgb(255 255 255 / 0.9);
+    animation: halo 2.2s var(--c-suave) infinite;
+  }
+  .ponto.is-aberto .ponto-mais::after { animation: none; opacity: 0; }
+}
+@keyframes halo {
+  0% { transform: scale(0.8); opacity: 0.9; }
+  70%, 100% { transform: scale(1.5); opacity: 0; }
+}

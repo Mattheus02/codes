@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR" class="is-carregando">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Prega · A rua é sua</title>
+    <meta name="description" content="Oito looks Prega, peça por peça. Veja cada peça no corpo e leve o look completo com 10% de desconto." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Prega · A rua é sua" />
+    <meta property="og:description" content="Oito looks Prega, peça por peça." />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-190 -190 380 380'%3E%3Crect x='-190' y='-190' width='380' height='380' fill='%23ffffff'/%3E%3Cpath d='M0 -50C2.2 -10 34 -4.4 170 0C34 4.4 2.2 10 0 50C-2.2 10 -34 4.4 -170 0C-34 -4.4 -2.2 -10 0 -50Z' fill='%23111111'/%3E%3C/svg%3E" />
+    <style>
+      html { background: #ffffff; }
+      /* intro (src/motion/intro.js): cobre a tela desde o primeiro quadro, com o símbolo plano até o 3D assumir */
+      .intro { position: fixed; inset: 0; z-index: 1000; background: #ffffff; }
+      .intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      .intro-plano { position: absolute; left: 50%; top: 50%; width: min(46vw, 300px); transform: translate(-50%, -50%); color: #111111; transition: opacity 0.25s; }
+      .intro.is-3d .intro-plano { opacity: 0; }
+      .intro.is-aberta { background: transparent; pointer-events: none; }
+    </style>
+    <!-- o CSS inteiro numa folha só, antes do script: a página nunca pinta crua (src/styles/site.css) -->
+    <link rel="stylesheet" href="/src/styles/site.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <div class="intro" data-intro aria-hidden="true">
+      <svg class="intro-plano" viewBox="-172 -51 344 102"><path fill="currentColor" d="M0 -50C2.2 -10 34 -4.4 170 0C34 4.4 2.2 10 0 50C-2.2 10 -34 4.4 -170 0C-34 -4.4 -2.2 -10 0 -50Z"/></svg>
+    </div>
+    <a class="pular" href="#vitrine">Ir para a loja</a>
+    <!-- nav: src/secoes/nav.js -->
+    <header class="nav" data-nav></header>
+
+    <main>
+      <!-- a tela inteira é uma cena: palco (fila, foco, trilho) e painel -->
+      <section class="tela" data-cena aria-label="Provador">
+        <div class="palco" data-palco>
+          <div class="palco-textos" data-textos></div>
+          <div class="foco-cabeca" data-foco-cabeca></div>
+          <div class="fila" data-fila></div>
+          <p class="foco-legenda" data-foco-legenda></p>
+          <div class="trilho" data-trilho></div>
+        </div>
+        <aside class="painel" data-painel></aside>
+      </section>
+
+      <!-- a loja, abaixo do provador: src/secoes/manifesto.js, arara.js, movimento.js, categorias.js, vitrine.js e rua.js -->
+      <section class="loja manifesto" data-manifesto data-cena data-tema="escuro" aria-label="Manifesto"></section>
+      <section class="loja secao arara" data-arara aria-labelledby="arara-titulo"></section>
+      <!-- duas fotos de tela cheia e a lente que leva de uma à outra: src/secoes/movimento.js -->
+      <section class="loja movimento" data-movimento data-cena data-tema="escuro" aria-label="Em movimento: dois looks na rua"></section>
+      <section class="loja secao categorias" data-categorias aria-label="Categorias"></section>
+      <section class="loja secao vitrine" id="vitrine" data-vitrine></section>
+      <section class="loja secao rua" data-rua></section>
+    </main>
+
+    <!-- rodapé: src/secoes/rodape.js -->
+    <footer class="loja rodape" data-rodape data-tema="escuro"></footer>
+  </body>
+</html>

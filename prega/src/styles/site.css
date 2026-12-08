@@ -1,0 +1,21 @@
+/* Folha única do site, ligada por <link> no <head> do index.html, antes do script: a primeira pintura espera por
+   ela. Importada pelo JS, no dev do Vite ela só chegava depois dos módulos, e a página aparecia crua por um instante
+   (sem a cobertura da intro, com ?intro=0, o texto solto e os recortes no tamanho natural). A ordem é a da cascata. */
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource/anton/latin-400.css';
+@import 'lenis/dist/lenis.css';
+@import './tokens.css';
+@import './base.css';
+@import './nav.css';
+@import './palco.css';
+@import './trilho.css';
+@import './painel.css';
+@import './cursor.css';
+@import './loja.css';
+@import './manifesto.css';
+@import './arara.css';
+@import './movimento.css';
+@import './categorias.css';
+@import './vitrine.css';
+@import './rua.css';
+@import './rodape.css';
